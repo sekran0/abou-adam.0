@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABOU ADAM — Administration</title>
+<meta name="robots" content="noindex,nofollow">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1110;--panel:#131d19;--line:#2a3a31;--muted:#9aa99f;--green:#a7c6a8;--white:#f3f5ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#263d31 0,transparent 38%),linear-gradient(135deg,#0a100e,#17251c 60%,#0b1110);color:var(--white);font:15px/1.5 Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=70");background-size:cover;background-position:center;mix-blend-mode:screen}
+.wrap{position:relative;width:min(1100px,calc(100% - 32px));margin:0 auto;padding:38px 0 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.brand{letter-spacing:.2em;font-weight:800;font-size:13px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.28em;margin-top:5px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.05;margin:10px 0}.sub{color:var(--muted);margin:0 0 24px}.panel{background:rgba(15,24,19,.92);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 22px 70px #0006;backdrop-filter:blur(14px)}
+.login{max-width:440px;margin:10vh auto}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;color:#c5d0c7;letter-spacing:.08em}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0c1410;color:var(--white);padding:12px;font:inherit;outline:none}.field textarea{min-height:90px;resize:vertical}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:700;background:var(--green);color:#101812}button.secondary{background:#24342a;color:#e8efe9;border:1px solid var(--line)}button.danger{background:#572d2b;color:#fff}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}.status{margin-top:12px;color:var(--muted);font-size:13px;min-height:20px}.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.item{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#111b16}.item img{width:100%;height:155px;object-fit:cover;display:block;background:#202a24}.item .info{padding:13px}.item strong{display:block}.item small{color:var(--muted)}.item .actions{margin-top:10px}.item button{padding:8px 11px;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.wide{grid-column:1/-1}.note{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:650px){.panel{padding:18px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">ABOU ADAM<small>ATELIER • ADMINISTRATION</small></div><a href="./catalog.html" style="color:#c7d5cb;text-decoration:none;font-size:13px">← Voir le catalogue</a></div>
+  <section id="loginPanel" class="panel login">
+    <div style="font-size:28px">⌑</div><h1>Accès privé</h1><p class="sub">Connectez-vous pour gérer les projets de l’atelier.</p>
+    <form id="loginForm">
+      <div class="field"><label>EMAIL ADMIN</label><input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"></div>
+      <div class="field"><label>MOT DE PASSE</label><input id="password" type="password" autocomplete="current-password" required placeholder="••••••••"></div>
+      <div class="actions"><button id="loginBtn" type="submit">Se connecter</button></div><div class="status" id="loginStatus"></div>
+    </form>
+  </section>
+
+  <section id="appPanel" class="hidden">
+    <h1>Gestion des projets</h1><p class="sub">Ajoutez, modifiez ou retirez les réalisations affichées dans le catalogue.</p>
+    <div class="panel">
+      <div class="headrow"><h2 id="formTitle" style="margin:0;font-size:20px">Ajouter un projet</h2><button class="secondary" id="logoutBtn">Déconnexion</button></div>
+      <form id="projectForm">
+        <input type="hidden" id="projectId">
+        <div class="formgrid">
+          <div class="field"><label>CATÉGORIE</label><select id="category" required><option>Cuisines 3D</option><option>Placards 3D</option><option>Bureaux 3D</option><option>Dressing 3D</option></select></div>
+          <div class="field"><label>TITRE</label><input id="title" required maxlength="120" placeholder="Ex. Cuisine moderne"></div>
+          <div class="field wide"><label>DESCRIPTION</label><textarea id="description" placeholder="Description du projet"></textarea></div>
+          <div class="field"><label>DIMENSIONS</label><input id="dimensions" placeholder="Ex. 420 × 280 cm"></div>
+          <div class="field"><label>MATÉRIAUX</label><input id="material" placeholder="Matériaux utilisés"></div>
+          <div class="field"><label>QUINCAILLERIE</label><input id="hardware" placeholder="Ex. Blum Soft-Close"></div>
+          <div class="field"><label>FINITION</label><input id="finish" placeholder="Finition"></div>
+          <div class="field"><label>DÉLAI ESTIMÉ</label><input id="leadTime" placeholder="Ex. 3–4 semaines"></div>
+          <div class="field"><label>PHOTO DU PROJET</label><input id="image" type="file" accept="image/*"></div>
+        </div>
+        <div class="actions"><button id="saveBtn" type="submit">Enregistrer le projet</button><button class="secondary hidden" id="cancelEdit" type="button">Annuler la modification</button></div>
+        <div class="status" id="formStatus"></div>
+        <p class="note">Formats image : JPG, PNG ou WebP. Les images sont stockées dans Supabase Storage.</p>
+      </form>
+    </div>
+    <div class="headrow"><h2 style="margin:0;font-size:20px">Projets enregistrés</h2><button class="secondary" id="refreshBtn">Actualiser</button></div>
+    <div class="grid" id="projectList"></div><div class="status" id="listStatus"></div>
+  </section>
+</div>
+<script>
+(() => {
+  const client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_PUBLISHABLE_KEY);
+  const $ = id => document.getElementById(id);
+  const loginPanel=$("loginPanel"), appPanel=$("appPanel");
+  let projects=[];
+  const bucket="abou-adam-projects";
+  const say=(id,msg)=>$(id).textContent=msg;
+  function showApp(session){loginPanel.classList.toggle("hidden",!!session);appPanel.classList.toggle("hidden",!session);if(session)loadProjects();}
+  client.auth.getSession().then(({data})=>showApp(data.session));
+  client.auth.onAuthStateChange((_event,session)=>showApp(session));
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault();$("loginBtn").disabled=true;say("loginStatus","Connexion…");
+    const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    $("loginBtn").disabled=false;say("loginStatus",error?error.message:"");
+  });
+  $("logoutBtn").addEventListener("click",()=>client.auth.signOut());
+  $("refreshBtn").addEventListener("click",loadProjects);
+  function resetForm(){ $("projectForm").reset();$("projectId").value="";$("formTitle").textContent="Ajouter un projet";$("saveBtn").textContent="Enregistrer le projet";$("cancelEdit").classList.add("hidden");}
+  $("cancelEdit").addEventListener("click",resetForm);
+  $("projectForm").addEventListener("submit",async e=>{
+    e.preventDefault();const btn=$("saveBtn");btn.disabled=true;say("formStatus","Enregistrement…");
+    try{
+      const id=$("projectId").value||crypto.randomUUID();
+      const existing=projects.find(p=>p.id===id);
+      const file=$("image").files[0];let image_url=existing?.image_url||"",storage_path=existing?.storage_path||null;
+      if(file){
+        if(!file.type.startsWith("image/"))throw new Error("Choisissez un fichier image.");
+        if(file.size>12*1024*1024)throw new Error("Image trop volumineuse (maximum 12 Mo).");
+        const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+        const path=`${id}/${Date.now()}.${ext}`;
+        const {error:upErr}=await client.storage.from(bucket).upload(path,file,{upsert:false,contentType:file.type});
+        if(upErr)throw upErr;
+        const {data:urlData}=client.storage.from(bucket).getPublicUrl(path);
+        image_url=urlData.publicUrl;storage_path=path;
+      }
+      if(!image_url)throw new Error("Ajoutez une photo au projet.");
+      const record={id,category:$("category").value,title:$("title").value.trim(),description:$("description").value.trim(),dimensions:$("dimensions").value.trim(),material:$("material").value.trim(),hardware:$("hardware").value.trim(),finish:$("finish").value.trim(),lead_time:$("leadTime").value.trim(),image_url,storage_path};
+      const {error}=await client.from("projects").upsert(record);
+      if(error)throw error;
+      say("formStatus","Projet enregistré avec succès.");resetForm();await loadProjects();
+    }catch(err){say("formStatus","Erreur : "+err.message);}
+    finally{btn.disabled=false;}
+  });
+  async function loadProjects(){
+    say("listStatus","Chargement…");
+    const {data,error}=await client.from("projects").select("*").order("created_at",{ascending:false});
+    if(error){say("listStatus","Erreur : "+error.message);return;}
+    projects=data||[];const list=$("projectList");list.innerHTML="";
+    projects.forEach(p=>{
+      const card=document.createElement("article");card.className="item";
+      const img=document.createElement("img");img.src=p.image_url;img.alt=p.title;img.loading="lazy";
+      const info=document.createElement("div");info.className="info";
+      const title=document.createElement("strong");title.textContent=p.title;
+      const meta=document.createElement("small");meta.textContent=p.category;
+      const actions=document.createElement("div");actions.className="actions";
+      const edit=document.createElement("button");edit.className="secondary";edit.textContent="Modifier";edit.addEventListener("click",()=>editProject(p));
+      const del=document.createElement("button");del.className="danger";del.textContent="Supprimer";del.addEventListener("click",()=>deleteProject(p));
+      actions.append(edit,del);info.append(title,meta,actions);card.append(img,info);list.append(card);
+    });
+    say("listStatus",projects.length?`${projects.length} projet(s) enregistré(s).`:"Aucun projet ajouté pour le moment.");
+  }
+  function editProject(p){
+    $("projectId").value=p.id;$("category").value=p.category;$("title").value=p.title;$("description").value=p.description||"";
+    $("dimensions").value=p.dimensions||"";$("material").value=p.material||"";$("hardware").value=p.hardware||"";
+    $("finish").value=p.finish||"";$("leadTime").value=p.lead_time||"";$("image").value="";
+    $("formTitle").textContent="Modifier un projet";$("saveBtn").textContent="Enregistrer les modifications";$("cancelEdit").classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  async function deleteProject(p){
+    if(!confirm(`Supprimer « ${p.title} » ?`))return;
+    say("listStatus","Suppression…");
+    if(p.storage_path){const {error:storageError}=await client.storage.from(bucket).remove([p.storage_path]);if(storageError){say("listStatus","Erreur image : "+storageError.message);return;}}
+    const {error}=await client.from("projects").delete().eq("id",p.id);
+    if(error){say("listStatus","Erreur : "+error.message);return;}await loadProjects();
+  }
+})();
+</script>
+</body></html>
