@@ -753,6 +753,7 @@ html.done .rv {
         <i></i><i></i><i></i>
       </a>
       <nav class="nav rv" aria-label="Primary">
+        <a href="catalog.html">Catalogues</a>
         <a href="#shop">Shop</a>
         <a href="#tech">Tech</a>
         <a href="#journal">Journal</a>
@@ -1449,14 +1450,16 @@ html.done .rv {
     if (e.target.closest("#spec, .tag, .hud a")) return;
     const f = toFrameCoords(e.clientX, e.clientY);
     if (hitMan(f.x, f.y)) {
-      window.location.href = "catalog.html";
+      window.location.href = "./catalog.html";
     } else {
       closeSpec();
     }
   });
 
   document.querySelectorAll(".nav a").forEach((a) => {
-    a.addEventListener("click", (e) => e.preventDefault());
+    a.addEventListener("click", (e) => {
+      if (a.getAttribute("href")?.startsWith("#")) e.preventDefault();
+    });
   });
 
   window.addEventListener("resize", layout);
