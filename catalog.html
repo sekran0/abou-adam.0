@@ -607,6 +607,8 @@ body.light-mode .filters {
 }
 
 body.light-mode .cat-card {
+  pointer-events: auto;
+  cursor: pointer;
   background: #fff;
   color: #171717;
   border-color: #ddd;
@@ -639,6 +641,8 @@ body.light-mode .m-specs li {
   display: flex;
   gap: 10px;
   align-items: center;
+  pointer-events: auto;
+  isolation: isolate;
 }
 
 .site-action-btn {
@@ -648,6 +652,9 @@ body.light-mode .m-specs li {
   padding: 11px 15px;
   border-radius: 12px;
   cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
   font-size: 14px;
   font-weight: 600;
   box-shadow: 0 5px 20px rgba(0,0,0,.18);
@@ -972,6 +979,10 @@ body:not(.light-mode) .cat-dim {
 }
 body:not(.light-mode) .back-btn,
 body:not(.light-mode) .f-btn {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
   background: #171a20;
   color: #f5f6f8;
   border-color: #363b45;
@@ -982,6 +993,8 @@ body:not(.light-mode) .f-btn.active {
   color: #fff;
 }
 body:not(.light-mode) .cat-card {
+  pointer-events: auto;
+  cursor: pointer;
   background: #14171d;
   color: #f5f6f8;
   border: 1px solid #303641;
@@ -1044,6 +1057,151 @@ body:not(.light-mode) .order-close {
   color: #fff;
 }
 
+
+/* ABOU ADAM — unified premium pine / ivory / copper theme */
+:root {
+  --bg: #f2eee6;
+  --soft: #e5e0d5;
+  --mid: #68776d;
+  --ink: #18352d;
+  --red: #b78345;
+  --panel: #18352d;
+  --panel-ink: #fbf7ef;
+}
+html, body { background: #f2eee6; color: #18352d; }
+body { background-image: radial-gradient(ellipse at 50% 0%, rgba(49,91,75,.09), transparent 58%); }
+.tex img { opacity: .19; mix-blend-mode: multiply; }
+.topbar { align-items: center; }
+.logo { background: #18352d; }
+.logo i { background: #c99a5b; }
+.back-btn {
+  background: rgba(255,252,245,.88); color: #18352d;
+  border: 1px solid rgba(49,91,75,.20); border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(24,53,45,.07);
+}
+.back-btn:hover { color: #a87337; border-color: #b78345; }
+.hero-head { border-bottom-color: rgba(49,91,75,.18); }
+.eyebrow { color: #a87337; }
+.eyebrow::before { background: #b78345; }
+.title-xl { color: #18352d; letter-spacing: -.035em; }
+.subtitle { color: #68776d; }
+.f-btn {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(255,252,245,.82); color: #24483b;
+  border-color: rgba(49,91,75,.20); border-radius: 999px; clip-path: none;
+  box-shadow: 0 4px 14px rgba(24,53,45,.04);
+}
+.f-btn:hover { color: #a87337; border-color: #b78345; }
+.f-btn.active { background: #315b4b; border-color: #315b4b; color: #fffaf1; }
+.f-btn.active .cnt { color: #e8c99d; }
+.cat-card {
+  pointer-events: auto;
+  cursor: pointer;
+  background: #fffdf8; color: #18352d; border: 1px solid rgba(49,91,75,.13);
+  border-radius: 22px; box-shadow: 0 12px 34px rgba(24,53,45,.075);
+  overflow: hidden; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.cat-card:hover { transform: translateY(-5px); border-color: rgba(183,131,69,.55); box-shadow: 0 18px 42px rgba(24,53,45,.13); }
+.cat-tag { color: #a87337; }
+.cat-dim { color: #77857b; }
+.blueprint { background: #f0ede5; border-color: rgba(49,91,75,.13); }
+.cat-title { color: #18352d; }
+.cat-desc { color: #68776d; }
+.cat-foot { border-top-color: rgba(49,91,75,.14); }
+.cat-foot .cta { color: #a87337; }
+#modal { background: #fffdf8; color: #18352d; border: 1px solid rgba(49,91,75,.16); border-radius: 22px; }
+.m-title { color: #18352d; }
+.m-desc, .m-specs li span:first-child { color: #68776d; }
+.m-specs li { border-top-color: rgba(49,91,75,.14); }
+.site-action-btn {
+  background: #18352d; color: #fffaf1; border: 1px solid #315b4b;
+  border-radius: 999px; box-shadow: 0 8px 22px rgba(24,53,45,.16);
+}
+.site-action-btn:hover { background: #315b4b; }
+.cart-count { background: #b78345; color: #fff; }
+.contact-fixed { background: #315b4b; color: #fffaf1; box-shadow: 0 8px 22px rgba(24,53,45,.18); }
+.contact-fixed:hover { background: #24483b; }
+.add-cart-btn, .cart-validate, .order-submit { background: #315b4b; color: #fffaf1; }
+.add-cart-btn:hover, .cart-validate:hover, .order-submit:hover { background: #24483b; }
+.cart-panel { background: #fffdf8; color: #18352d; border-left: 1px solid rgba(49,91,75,.16); box-shadow: -14px 0 44px rgba(24,53,45,.12); }
+.cart-head { color: #18352d; border-bottom-color: rgba(49,91,75,.14); }
+.cart-close, .order-close { color: #18352d; }
+.cart-item { border-bottom-color: rgba(49,91,75,.13); }
+.cart-item-info strong { color: #18352d; }
+.cart-quantity button { background: #e8e4d9; color: #18352d; }
+.cart-remove { color: #a87337; }
+.order-overlay { background: rgba(14,30,24,.58); backdrop-filter: blur(7px); }
+.order-box { background: #fffdf8; color: #18352d; border: 1px solid rgba(49,91,75,.16); border-radius: 22px; }
+.order-box input, .order-box textarea { background: #f6f3ec; color: #18352d; border-color: rgba(49,91,75,.20); border-radius: 10px; }
+.order-box input:focus, .order-box textarea:focus { outline: 2px solid rgba(183,131,69,.25); border-color: #b78345; }
+
+/* Light mode stays available, using the same coordinated brand palette. */
+body.light-mode { background: #f2eee6 !important; color: #18352d !important; }
+body.light-mode .topbar, body.light-mode .hero-head, body.light-mode .filters { color: #18352d; }
+body.light-mode .cat-card { background: #fffdf8; color: #18352d; border-color: rgba(49,91,75,.13); }
+body.light-mode .cat-title { color: #18352d; }
+body.light-mode .cat-desc { color: #68776d; }
+body.light-mode .site-action-btn { background: #18352d; color: #fffaf1; border-color: #315b4b; }
+body.light-mode .cart-panel { background: #fffdf8; color: #18352d; }
+body.light-mode .cart-close { color: #18352d; }
+body.light-mode .cart-quantity button { background: #e8e4d9; color: #18352d; }
+body.light-mode .cart-item { border-color: rgba(49,91,75,.13); }
+body.light-mode .m-desc { color: #68776d; }
+
+/* Dark mode: deep forest surfaces with warm copper accents. */
+body:not(.light-mode) {
+  --bg: #101b17; --soft: #1c2b24; --mid: #b5c0b6; --ink: #f4f0e7;
+  --red: #d2a36b; --panel: #172720; --panel-ink: #f4f0e7;
+  background: #101b17 !important; color: #f4f0e7 !important;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(73,111,88,.20), transparent 62%);
+}
+body:not(.light-mode) .tex img { opacity: .09; mix-blend-mode: screen; }
+body:not(.light-mode) .hero-head { border-bottom-color: rgba(222,197,157,.16); }
+body:not(.light-mode) .title-xl, body:not(.light-mode) .cat-title,
+body:not(.light-mode) .cat-foot, body:not(.light-mode) .back-btn { color: #f4f0e7; }
+body:not(.light-mode) .subtitle, body:not(.light-mode) .cat-desc,
+body:not(.light-mode) .cat-dim { color: #b5c0b6; }
+body:not(.light-mode) .back-btn, body:not(.light-mode) .f-btn {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  background: #1a2a23; color: #f4f0e7; border-color: rgba(222,197,157,.19);
+}
+body:not(.light-mode) .f-btn.active { background: #c08d52; border-color: #c08d52; color: #14251d; }
+body:not(.light-mode) .f-btn.active .cnt { color: #233b2e; }
+body:not(.light-mode) .cat-card { background: #172720; color: #f4f0e7; border: 1px solid rgba(222,197,157,.13); box-shadow: 0 12px 34px rgba(0,0,0,.22); }
+body:not(.light-mode) .cat-card:hover { border-color: rgba(210,163,107,.65); box-shadow: 0 18px 42px rgba(0,0,0,.34); }
+body:not(.light-mode) .blueprint { background: #111e18; border-color: rgba(222,197,157,.14); }
+body:not(.light-mode) .cat-foot { border-top-color: rgba(222,197,157,.15); }
+body:not(.light-mode) .site-action-btn { background: #20372b; color: #fffaf1; border-color: #42634e; }
+body:not(.light-mode) .site-action-btn:hover { background: #315b4b; }
+body:not(.light-mode) #modal { background: #172720; color: #f4f0e7; }
+body:not(.light-mode) .m-title { color: #f4f0e7; }
+body:not(.light-mode) .m-desc, body:not(.light-mode) .m-specs li span:first-child { color: #b5c0b6; }
+body:not(.light-mode) .m-specs li { border-top-color: rgba(222,197,157,.15); }
+body:not(.light-mode) .cart-panel { background: #14231c; color: #f4f0e7; }
+body:not(.light-mode) .cart-head, body:not(.light-mode) .cart-item-info strong { color: #f4f0e7; }
+body:not(.light-mode) .cart-item { border-bottom-color: rgba(222,197,157,.15); }
+body:not(.light-mode) .cart-quantity button { background: #294234; color: #f4f0e7; }
+body:not(.light-mode) .order-box { background: #172720; color: #f4f0e7; }
+body:not(.light-mode) .order-box input, body:not(.light-mode) .order-box textarea { background: #101b17; color: #f4f0e7; border-color: rgba(222,197,157,.20); }
+body:not(.light-mode) .order-box input::placeholder, body:not(.light-mode) .order-box textarea::placeholder { color: #91a096; }
+body:not(.light-mode) .order-close, body:not(.light-mode) .cart-close { color: #f4f0e7; }
+body:not(.light-mode) .contact-fixed { background: #315b4b; color: #fffaf1; }
+body:not(.light-mode) .add-cart-btn, body:not(.light-mode) .cart-validate,
+body:not(.light-mode) .order-submit { background: #c08d52; color: #172720; }
+body:not(.light-mode) .add-cart-btn:hover, body:not(.light-mode) .cart-validate:hover,
+body:not(.light-mode) .order-submit:hover { background: #d2a36b; }
+@media (max-width: 600px) {
+  .site-actions { right: 12px; top: 12px; gap: 7px; }
+  .site-action-btn { padding: 9px 11px; font-size: 12px; }
+  .wrap { padding-top: 82px; }
+  .title-xl { font-size: clamp(38px, 12vw, 68px); }
+}
 </style>
 </head>
 <body>
@@ -1118,10 +1276,10 @@ body:not(.light-mode) .order-close {
 </div>
 
 <header class="topbar">
-  <a class="logo" href="index.html" aria-label="Retour à l'accueil">
+  <a class="logo" href="./index.html" aria-label="Retour à l'accueil">
     <i></i><i></i><i></i>
   </a>
-  <a class="back-btn" href="index.html">&#8592; Retour</a>
+  <a class="back-btn" href="./index.html">&#8592; Retour</a>
 </header>
 
 <main class="wrap">
@@ -2236,30 +2394,29 @@ document.addEventListener("DOMContentLoaded", () => {
   const orderClose = $("orderClose");
   const orderForm = $("orderForm");
 
-  if (!themeBtn || !cartToggle || !cartPanel || !cartItems ||
-      !cartCount || !addButton || !cartValidate || !orderOverlay ||
-      !orderForm) {
-    console.error("ABOU ADAM: عناصر panier/theme غير موجودة.");
-    return;
+  // Bind features independently: one missing optional control must not
+  // disable the remaining catalogue buttons.
+  if (!themeBtn) console.warn("ABOU ADAM: themeToggle introuvable.");
+  if (!cartToggle || !cartPanel || !cartItems || !cartCount) {
+    console.warn("ABOU ADAM: éléments du panier incomplets.");
   }
 
   // Theme: dark by default, with saved preference.
-  const savedTheme = localStorage.getItem("abou-adam-theme");
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("abou-adam-theme"); } catch (_) {}
   if (savedTheme === "light") document.body.classList.add("light-mode");
 
   const updateThemeLabel = () => {
+    if (!themeBtn) return;
     themeBtn.textContent = document.body.classList.contains("light-mode")
       ? "☀️ Light Mode"
       : "🌙 Dark Mode";
   };
   updateThemeLabel();
 
-  themeBtn.addEventListener("click", () => {
+  themeBtn?.addEventListener("click", () => {
     document.body.classList.toggle("light-mode");
-    localStorage.setItem(
-      "abou-adam-theme",
-      document.body.classList.contains("light-mode") ? "light" : "dark"
-    );
+    try { localStorage.setItem("abou-adam-theme", document.body.classList.contains("light-mode") ? "light" : "dark"); } catch (_) {}
     updateThemeLabel();
   });
 
@@ -2279,7 +2436,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const saveCart = () => {
-    localStorage.setItem("abou-adam-cart", JSON.stringify(cart));
+    try { localStorage.setItem("abou-adam-cart", JSON.stringify(cart)); }
+    catch (_) { /* Keep the cart usable for this page session. */ }
   };
 
   const renderCart = () => {
@@ -2358,11 +2516,11 @@ document.addEventListener("DOMContentLoaded", () => {
     saveCart();
   };
 
-  cartToggle.addEventListener("click", () => cartPanel.classList.add("open"));
-  cartClose?.addEventListener("click", () => cartPanel.classList.remove("open"));
+  cartToggle?.addEventListener("click", () => cartPanel?.classList.add("open"));
+  cartClose?.addEventListener("click", () => cartPanel?.classList.remove("open"));
 
   // The add button reads the product currently displayed in the existing modal.
-  addButton.addEventListener("click", () => {
+  addButton?.addEventListener("click", () => {
     const title = $("m-title")?.textContent.trim() || "";
     const code = $("m-code")?.textContent.trim() || "";
     const imageElement = $("m-img");
@@ -2394,7 +2552,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  cartValidate.addEventListener("click", () => {
+  cartValidate?.addEventListener("click", () => {
     if (!cart.length) {
       alert("Votre panier est vide !");
       return;
@@ -2404,11 +2562,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   orderClose?.addEventListener("click", () => orderOverlay.classList.remove("open"));
-  orderOverlay.addEventListener("click", event => {
+  orderOverlay?.addEventListener("click", event => {
     if (event.target === orderOverlay) orderOverlay.classList.remove("open");
   });
 
-  orderForm.addEventListener("submit", event => {
+  orderForm?.addEventListener("submit", event => {
     event.preventDefault();
     if (!cart.length) {
       alert("Votre panier est vide !");
